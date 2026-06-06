@@ -1,0 +1,100 @@
+<div class="side-panel">
+  <!-- Detail View -->
+  <div class="detail-view" *ngIf="selectedFlight$ | async as flight; else listView">
+    <div class="detail-header">
+      <button class="back-btn" (click)="dismissDetail()">← BACK</button>
+      <span class="detail-flight-no">{{ flight.flightNumber }}</span>
+      <span class="status-badge" [style.background]="getStatusColor(flight.status) + '22'"
+        [style.color]="getStatusColor(flight.status)"
+        [style.border-color]="getStatusColor(flight.status) + '55'">
+        {{ flight.status | uppercase }}
+      </span>
+    </div>
+
+    <div class="route-visual">
+      <div class="airport-block">
+        <div class="airport-code">{{ flight.origin.code }}</div>
+        <div class="airport-city">{{ flight.origin.city }}</div>
+        <div class="depart-time">{{ flight.estimatedDeparture }}</div>
+      </div>
+      <div class="route-line-wrap">
+        <div class="route-progress-bar">
+          <div class="route-progress-fill" [style.width]="flight.progress + '%'"></div>
+        </div>
+        <div class="plane-symbol">✈</div>
+        <div class="progress-pct">{{ flight.progress }}%</div>
+      </div>
+      <div class="airport-block right">
+        <div class="airport-code">{{ flight.destination.code }}</div>
+        <div class="airport-city">{{ flight.destination.city }}</div>
+        <div class="arrive-time">{{ flight.estimatedArrival }}</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-row">
+        <span class="detail-key">CALLSIGN</span>
+        <span class="detail-val mono">{{ flight.callsign }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">AIRCRAFT</span>
+        <span class="detail-val">{{ flight.aircraftType }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">ORIGIN</span>
+        <span class="detail-val">{{ flight.origin.name }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">DESTINATION</span>
+        <span class="detail-val">{{ flight.destination.name }}</span>
+      </div>
+      <div class="detail-row" *ngIf="flight.status === 'active'">
+        <span class="detail-key">ALTITUDE</span>
+        <span class="detail-val mono">{{ flight.altitude | number }} ft</span>
+      </div>
+      <div class="detail-row" *ngIf="flight.status === 'active'">
+        <span class="detail-key">SPEED</span>
+        <span class="detail-val mono">{{ flight.speed }} kts</span>
+      </div>
+      <div class="detail-row" *ngIf="flight.status === 'active'">
+        <span class="detail-key">HEADING</span>
+        <span class="detail-val mono">{{ flight.heading }}°</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">ETD</span>
+        <span class="detail-val mono">{{ flight.estimatedDeparture }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">ETA</span>
+        <span class="detail-val mono">{{ flight.estimatedArrival }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- List View -->
+  <ng-template #listView>
+    <div class="flights-list">
+      <div class="list-header-label">FLIGHT LIST</div>
+      <div class="flight-item"
+        *ngFor="let f of filteredFlights$ | async"
+        (click)="selectFlight(f)"
+        [class]="'flight-item status-' + f.status">
+        <div class="flight-item-main">
+          <span class="fi-number">{{ f.flightNumber }}</span>
+          <span class="fi-callsign">{{ f.callsign }}</span>
+        </div>
+        <div class="flight-item-route">
+          <span class="fi-code">{{ f.origin.code }}</span>
+          <span class="fi-arrow">→</span>
+          <span class="fi-code">{{ f.destination.code }}</span>
+        </div>
+        <div class="fi-status-dot" [style.background]="getStatusColor(f.status)"></div>
+      </div>
+
+      <div class="empty-state" *ngIf="(filteredFlights$ | async)?.length === 0">
+        <div class="empty-icon">✈</div>
+        <div class="empty-text">No flights match filters</div>
+      </div>
+    </div>
+  </ng-template>
+</div>

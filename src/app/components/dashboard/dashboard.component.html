@@ -1,0 +1,37 @@
+<div class="kpi-strip" *ngIf="kpis$ | async as kpis">
+  <div class="kpi-card total">
+    <div class="kpi-icon">✈</div>
+    <div class="kpi-body">
+      <div class="kpi-value">{{ kpis.total }}</div>
+      <div class="kpi-label">TOTAL FLIGHTS</div>
+    </div>
+  </div>
+  <div class="kpi-card active">
+    <div class="kpi-icon">⬤</div>
+    <div class="kpi-body">
+      <div class="kpi-value">{{ kpis.active }}</div>
+      <div class="kpi-label">AIRBORNE</div>
+    </div>
+  </div>
+  <div class="kpi-card delayed">
+    <div class="kpi-icon">⏱</div>
+    <div class="kpi-body">
+      <div class="kpi-value">{{ kpis.delayed }}</div>
+      <div class="kpi-label">DELAYED</div>
+    </div>
+  </div>
+  <div class="kpi-card arrived">
+    <div class="kpi-icon">⬛</div>
+    <div class="kpi-body">
+      <div class="kpi-value">{{ kpis.arrived }}</div>
+      <div class="kpi-label">ARRIVED</div>
+    </div>
+  </div>
+  <div class="kpi-card scheduled">
+    <div class="kpi-icon">◷</div>
+    <div class="kpi-body">
+      <div class="kpi-value">{{ kpis.scheduled }}</div>
+      <div class="kpi-label">SCHEDULED</div>
+    </div>
+  </div>
+</div>

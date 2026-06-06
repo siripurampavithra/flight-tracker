@@ -1,0 +1,269 @@
+.side-panel {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+}
+
+/* ── Detail View ─────────────────────────────────── */
+.detail-view {
+  padding: 16px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0;
+  transition: color 0.2s;
+  flex-shrink: 0;
+
+  &:hover { color: rgba(255,255,255,0.8); }
+}
+
+.detail-flight-no {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.status-badge {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  border: 1px solid;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+}
+
+.route-visual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.airport-block {
+  flex: 0 0 auto;
+
+  &.right { text-align: right; }
+}
+
+.airport-code {
+  font-size: 22px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  color: #e2e8f0;
+  line-height: 1;
+}
+
+.airport-city {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.depart-time, .arrive-time {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 4px;
+}
+
+.route-line-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.route-progress-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+
+  .route-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00e5a0, #4fc3f7);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+}
+
+.plane-symbol {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+
+.progress-pct {
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+
+  &:last-child { border-bottom: none; }
+}
+
+.detail-key {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.3);
+  font-family: 'JetBrains Mono', monospace;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+
+.detail-val {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  text-align: right;
+  max-width: 65%;
+
+  &.mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* ── Flight List ──────────────────────────────────── */
+.flights-list {
+  padding: 8px 0;
+}
+
+.list-header-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.25);
+  font-family: 'JetBrains Mono', monospace;
+  padding: 8px 16px 12px;
+}
+
+.flight-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+
+  &:hover {
+    background: rgba(255,255,255,0.05);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  &:hover::before { opacity: 1; }
+
+  &.status-active::before { background: #00e5a0; }
+  &.status-delayed::before { background: #ff9f43; }
+  &.status-arrived::before { background: #4fc3f7; }
+  &.status-scheduled::before { background: #b0bec5; }
+  &.status-cancelled::before { background: #ef5350; }
+}
+
+.flight-item-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fi-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.fi-callsign {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.flight-item-route {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.fi-code {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+.fi-arrow {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+}
+
+.fi-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 32px;
+    opacity: 0.2;
+    margin-bottom: 12px;
+  }
+
+  .empty-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+}

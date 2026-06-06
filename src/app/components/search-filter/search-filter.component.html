@@ -1,0 +1,40 @@
+<form [formGroup]="filterForm" class="filter-panel">
+  <div class="filter-header">
+    <span class="filter-title">FILTERS</span>
+    <button class="clear-btn" type="button" (click)="clearFilters()">CLEAR</button>
+  </div>
+
+  <div class="input-group">
+    <span class="input-icon">⌕</span>
+    <input
+      formControlName="search"
+      type="text"
+      placeholder="Search callsign or flight no."
+      class="filter-input"
+    />
+  </div>
+
+  <div class="select-group">
+    <label class="select-label">STATUS</label>
+    <select formControlName="status" class="filter-select">
+      <option value="">All Statuses</option>
+      <option *ngFor="let s of statuses" [value]="s">{{ s | titlecase }}</option>
+    </select>
+  </div>
+
+  <div class="select-group">
+    <label class="select-label">ORIGIN</label>
+    <select formControlName="origin" class="filter-select">
+      <option value="">All Origins</option>
+      <option *ngFor="let a of airports" [value]="a.code">{{ a.code }} — {{ a.city }}</option>
+    </select>
+  </div>
+
+  <div class="select-group">
+    <label class="select-label">DESTINATION</label>
+    <select formControlName="destination" class="filter-select">
+      <option value="">All Destinations</option>
+      <option *ngFor="let a of airports" [value]="a.code">{{ a.code }} — {{ a.city }}</option>
+    </select>
+  </div>
+</form>
