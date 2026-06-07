@@ -4,7 +4,7 @@
 
 The dashboard is designed as a **military/commercial aviation operations center interface** — the kind of screen you'd see in an actual ATC or airline ops room. The aesthetic is deliberate: high information density, maximum contrast, zero decorative elements that don't earn their place.
 
-![Main Dashboard](./screenshots/01_main_dashboard.png)
+![Main Dashboard](./screenshots/maindashboard.png)
 
 ---
 
@@ -73,12 +73,12 @@ Five cards display Total, Active, Delayed, Arrived, and Scheduled counts. Each c
 ### Marker Clustering (Bonus)
 A `CLUST` toolbar button toggles `leaflet.markercluster`. Clusters are styled with custom `DivIcon` using the dark palette. Auto-disables at zoom 6+ so individual planes remain visible during inspection.
 
-![Clustering](./screenshots/04_clustering.png)
+![Clustering](./screenshots/clustering.png)
 
 ### Weather Overlay (Bonus)
 A `WX` toolbar button renders five `L.circle` zones with semi-transparent fills and dashed borders. Each zone is labelled (Storm, Fog, Haze, Turbulence, Clear) and shows a popup on click. The map legend updates dynamically when weather is active.
 
-![Weather Overlay](./screenshots/03_weather_overlay.png)
+![Weather Overlay](./screenshots/weather-overlay.png)
 
 ### Flight Animation / Playback (Bonus)
 The `PlaybackComponent` provides a persistent control bar between the filters and map:
@@ -89,7 +89,6 @@ The `PlaybackComponent` provides a persistent control bar between the filters an
 
 The `FlightService` drives playback via an `interval(100ms)` observable. Each tick advances the global timeline by `speed × 0.25%` and interpolates all active flights' `currentLat`/`currentLng` between their base position and destination using linear interpolation. Stopped state restores all flights to base positions from a stored `baseFlights` snapshot.
 
-![Playback](./screenshots/02_playback_active.png)
 
 ---
 
